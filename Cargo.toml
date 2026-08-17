@@ -1,0 +1,30 @@
+[package]
+name = "min-snip-demo"
+version = "0.2.0"
+edition = "2021"
+description = "最小 Win+鼠标拖动截屏验证：低层全局钩子（拦截 Win 键）+ GDI 全屏捕获 + 实时选区框 + 固定截图框（windows crate）"
+
+[lib]
+name = "min_snip_demo"
+path = "src/lib.rs"
+
+[[bin]]
+name = "min-snip-demo"
+path = "src/main.rs"
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+] }
+
+[profile.release]
+opt-level = 2
+

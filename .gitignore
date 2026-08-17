@@ -1,0 +1,6 @@
+# Rust 编译产物
+/target
+
+# 截屏输出
+/screenshots/*.png
+/screenshots/*.txt
